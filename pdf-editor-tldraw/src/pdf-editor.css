@@ -1,0 +1,187 @@
+.PdfEditor {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	background: #f7f7f5;
+}
+
+/* ---- Picker screen ---- */
+.PickerWrap {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+.PickerCard {
+	width: 100%;
+	max-width: 520px;
+	text-align: center;
+}
+.PickerCard h1 {
+	font-size: 22px;
+	margin: 0 0 6px;
+	color: #16161a;
+}
+.PickerCard p.sub {
+	margin: 0 0 24px;
+	color: #6b6b76;
+	font-size: 14px;
+}
+.Dropzone {
+	border: 2px dashed #c9c9d1;
+	border-radius: 14px;
+	padding: 48px 24px;
+	background: #ffffff;
+	cursor: pointer;
+	transition:
+		border-color 0.15s,
+		background 0.15s;
+}
+.Dropzone:hover,
+.Dropzone.drag {
+	border-color: #4263eb;
+	background: #f2f4ff;
+}
+.Dropzone svg {
+	width: 40px;
+	height: 40px;
+	margin-bottom: 12px;
+	color: #4263eb;
+}
+.Dropzone .primary {
+	font-size: 15px;
+	font-weight: 600;
+	color: #16161a;
+	margin-bottom: 4px;
+}
+.Dropzone .secondary {
+	font-size: 13px;
+	color: #8a8a94;
+}
+.PickerError {
+	margin-top: 16px;
+	color: #c92a2a;
+	font-size: 13px;
+	background: #fff0f0;
+	border: 1px solid #ffc9c9;
+	border-radius: 8px;
+	padding: 10px 12px;
+}
+.PickerLoading {
+	margin-top: 20px;
+	font-size: 13px;
+	color: #4263eb;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+.Spinner {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	border: 2px solid #c7d2ff;
+	border-top-color: #4263eb;
+	animation: spin 0.8s linear infinite;
+	display: inline-block;
+}
+.Spinner.light {
+	border-color: rgba(255, 255, 255, 0.4);
+	border-top-color: #fff;
+}
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ---- Editor screen ---- */
+.EditorWrap {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+}
+.Toolbar {
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	right: 8px;
+	z-index: 300;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	pointer-events: none;
+}
+.Toolbar .group {
+	display: flex;
+	gap: 8px;
+	pointer-events: none;
+	align-items: center;
+}
+.TbBtn {
+	pointer-events: all;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: #fff;
+	border: 1px solid #dcdce3;
+	color: #16161a;
+	font-size: 13px;
+	font-weight: 500;
+	padding: 7px 12px;
+	border-radius: 8px;
+	cursor: pointer;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.TbBtn:hover {
+	background: #f2f2f5;
+}
+.TbBtn.primary {
+	background: #4263eb;
+	border-color: #4263eb;
+	color: #fff;
+}
+.TbBtn.primary:hover {
+	background: #3555d8;
+}
+.TbBtn:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+.TbBtn svg {
+	width: 15px;
+	height: 15px;
+}
+.FilenamePill {
+	pointer-events: all;
+	background: rgba(255, 255, 255, 0.9);
+	border: 1px solid #dcdce3;
+	font-size: 12px;
+	color: #55555f;
+	padding: 6px 10px;
+	border-radius: 8px;
+	max-width: 260px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.Toast {
+	position: absolute;
+	bottom: 16px;
+	left: 50%;
+	transform: translateX(-50%);
+	background: #16161a;
+	color: #fff;
+	font-size: 13px;
+	padding: 9px 16px;
+	border-radius: 8px;
+	z-index: 400;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+.Toast.show {
+	opacity: 1;
+}
